@@ -13,7 +13,6 @@ data class Maxwell(
     val selectedPower: String,
     val highestMp: Int,
     val bagUpgrades: Int,
-    val consumedRiftPrism: Boolean,
     val abiphoneContacts: Int,
 ) {
     companion object {
@@ -23,7 +22,6 @@ data class Maxwell(
                 selectedPower = maxwell["selected_power"].asString(""),
                 highestMp = maxwell["highest_magical_power"].asInt(0),
                 bagUpgrades = maxwell["bag_upgrades_purchased"].asInt(0),
-                consumedRiftPrism = member.getPathAs<Boolean>("rift.access.consumed_prism", false),
                 abiphoneContacts = member.getPathAs<JsonArray>("nether_island_player_data.abiphone.active_contacts")?.size() ?: 0,
             )
         }

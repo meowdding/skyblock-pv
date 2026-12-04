@@ -36,6 +36,8 @@ interface FilterScreen<FilterType : Any> {
     fun filterEntries(): Collection<FilterType>
     fun FilterType.display(): String
 
+    fun getExtraLine(): Display? = null
+
     fun createLayout(width: Int, height: Int): Layout
 
     fun toTabState(): PvPageState
@@ -44,14 +46,17 @@ interface FilterScreen<FilterType : Any> {
         val uiWidth = bg.width
         val uiHeight = bg.height
 
+        val extraLine = getExtraLine()
+        val extraHeight = extraLine?.getHeight()?.plus(5) ?: 0
+        val contentHeight = uiHeight - 50 - extraHeight
 
-        val frame = Widgets.frame().withSize(uiWidth, uiHeight - 50)
+        val frame = Widgets.frame().withSize(uiWidth, contentHeight)
         fun update() {
             frame.withContents {
                 it.setMinWidth(uiWidth)
-                it.setMinHeight(uiHeight - 50)
+                it.setMinHeight(contentHeight)
                 it.children.clear()
-                it.addChild(createLayout(uiWidth, uiHeight - 50).asScrollable(uiWidth, uiHeight - 50)) {
+                it.addChild(createLayout(uiWidth, contentHeight).asScrollable(uiWidth, contentHeight)) {
                     it.alignHorizontallyCenter()
                     it.alignVerticallyMiddle()
                 }
@@ -67,57 +72,63 @@ interface FilterScreen<FilterType : Any> {
         update()
 
         return PvLayouts.frame(uiWidth, uiHeight) {
-            PvLayouts.horizontal(spacing = 5) {
-                val input = Widgets.textInput(ListenableState.of(query ?: "")) { box ->
-                    box.withChangeCallback {
-                        query = it.takeUnless(String::isEmpty)
-                        update()
+            PvLayouts.vertical(spacing = 5, alignment = 0.5f) {
+                horizontal(spacing = 5) {
+                    val input = Widgets.textInput(ListenableState.of(query ?: "")) { box ->
+                        box.withChangeCallback {
+                            query = it.takeUnless(String::isEmpty)
+                            update()
+                        }
+                    }
+                    input.withPlaceholder("Search")
+                    input.withSize(100, 20)
+                    input.withTexture(ExtraConstants.TEXTBOX)
+                    widget(input)
+
+                    button {
+
+                        fun updateTooltip() {
+                            withTooltip(
+                                Text.multiline(
+                                    Text.of("Click to cycle through the filters!", TextColor.GRAY),
+                                    Text.of("Left Click / Right Click", TextColor.DARK_GRAY),
+                                    CommonComponents.EMPTY,
+                                    filterEntries().map {
+                                        Text.of {
+                                            if (filter == it) {
+                                                append("> ", TextColor.GRAY)
+                                            } else {
+                                                append(" ")
+                                            }
+
+                                            append(it.display(), if (filter == it) TextColor.GREEN else TextColor.RED)
+                                        }
+                                    },
+                                ),
+                            )
+                        }
+
+                        fun advance(amount: Int): () -> Unit = {
+                            val entries = filterEntries().toList()
+                            val max = entries.size
+                            filter = entries[(entries.indexOf(filter) + max + amount) % max]
+                            updateTooltip()
+                            update()
+                        }
+                        updateTooltip()
+                        setTooltipDelay((-1).seconds.toJavaDuration())
+                        withTexture(ExtraConstants.BUTTON_DARK)
+                        withRenderer(WidgetRenderers.text(Text.of("Filter", PvColors.WHITE)))
+
+                        withCallback(InputConstants.MOUSE_BUTTON_LEFT, advance(1))
+                        withCallback(InputConstants.MOUSE_BUTTON_RIGHT, advance(-1))
+                        width = 100
+                        height = 20
                     }
                 }
-                input.withPlaceholder("Search")
-                input.withSize(100, 20)
-                input.withTexture(ExtraConstants.TEXTBOX)
-                widget(input)
 
-                button {
-
-                    fun updateTooltip() {
-                        withTooltip(
-                            Text.multiline(
-                                Text.of("Click to cycle through the filters!", TextColor.GRAY),
-                                Text.of("Left Click / Right Click", TextColor.DARK_GRAY),
-                                CommonComponents.EMPTY,
-                                filterEntries().map {
-                                    Text.of {
-                                        if (filter == it) {
-                                            append("> ", TextColor.GRAY)
-                                        } else {
-                                            append(" ")
-                                        }
-
-                                        append(it.display(), if (filter == it) TextColor.GREEN else TextColor.RED)
-                                    }
-                                },
-                            ),
-                        )
-                    }
-
-                    fun advance(amount: Int): () -> Unit = {
-                        val entries = filterEntries().toList()
-                        val max = entries.size
-                        filter = entries[(entries.indexOf(filter) + max + amount) % max]
-                        updateTooltip()
-                        update()
-                    }
-                    updateTooltip()
-                    setTooltipDelay((-1).seconds.toJavaDuration())
-                    withTexture(ExtraConstants.BUTTON_DARK)
-                    withRenderer(WidgetRenderers.text(Text.of("Filter", PvColors.WHITE)))
-
-                    withCallback(InputConstants.MOUSE_BUTTON_LEFT, advance(1))
-                    withCallback(InputConstants.MOUSE_BUTTON_RIGHT, advance(-1))
-                    width = 100
-                    height = 20
+                if (extraLine != null) {
+                    widget(extraLine.asWidget())
                 }
             }.withPadding(paddingTop = 20, 0, 0, 0).add {
                 alignVerticallyTop()

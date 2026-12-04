@@ -2,11 +2,11 @@ package me.owdding.skyblockpv.data.repo
 
 import me.owdding.lib.repo.AccessoryFamily
 import me.owdding.lib.repo.AccessoryRepoData
-import me.owdding.lib.repo.AccessoryRepoData.isRiftPrism
 import me.owdding.skyblockpv.api.data.profile.SkyBlockProfile
 import me.owdding.skyblockpv.utils.Utils
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockRarity
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
 import tech.thatgravyboat.skyblockapi.api.datatype.getData
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
@@ -19,30 +19,27 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import java.util.concurrent.CompletableFuture
 
 object AccessoryPowerCalculator {
-    private data class Accessory(
+    data class Accessory(
         val item: ItemStack,
         val skyblockId: SkyBlockId?,
         val accessoryPower: Int,
     ) {
+        constructor(item: ItemStack) : this(item, item.getSkyBlockId(), AccessoryRepoData.getAp(item))
+
         val family: AccessoryFamily? = skyblockId?.let(AccessoryRepoData::getFamily)
+        val rarity: SkyBlockRarity? = item.getData(DataTypes.RARITY)
     }
 
     // TODO: move to mlib, similar to the isRiftPrism function
-    private const val HATCESSORY_FAMILY = "hatcessory"
     private const val ABICASE_FAMILY = "abicase"
 
-    // TODO: move to repo
-    private const val RIFT_PRISM_AP = 11
+    fun hasFamily(profile: SkyBlockProfile, family: AccessoryFamily): Boolean {
+        return profile.accessories().map { Accessory(it) }.any { it.family == family }
+    }
 
     fun calculateAccessoryPower(profile: SkyBlockProfile): CompletableFuture<Pair<Int, Component>> = profile.dataFuture.thenApplyAsync(
         {
-            val items = profile.inventory?.talismans?.flatten().orEmpty()
-
-            val base = items.associateWith(AccessoryRepoData::getAp).filterDuplicates()
-
-            val consumedRiftPrism = profile.maxwell?.consumedRiftPrism == true
-            if (consumedRiftPrism) base.removeIf { it.family?.isRiftPrism() == true }
-            val riftPrismAp = if (consumedRiftPrism) RIFT_PRISM_AP else 0
+            val base = profile.accessories().associateWith(AccessoryRepoData::getAp).filterDuplicates()
 
             val hasAbicase = base.any { it.family?.family == ABICASE_FAMILY }
             val abicaseAp = if (hasAbicase) profile.maxwell?.abiphoneContacts?.floorDiv(2) ?: 0 else 0
@@ -65,10 +62,6 @@ object AccessoryPowerCalculator {
                     }
 
                 space()
-                add("Rift Prism:") {
-                    color = TextColor.BLUE
-                    append(" +$riftPrismAp", TextColor.GOLD)
-                }
                 add("Abiphone Case:") {
                     color = TextColor.BLUE
                     append(" +$abicaseAp", TextColor.GOLD)
@@ -76,11 +69,12 @@ object AccessoryPowerCalculator {
 
             }
 
-            (base.sumOf { it.accessoryPower } + riftPrismAp + abicaseAp) to lore
+            (base.sumOf { it.accessoryPower } + abicaseAp) to lore
         },
         Utils.executorPool,
     )
 
+    // Maybe we can remove filtering the duplicates now
     private fun Map<ItemStack, Int>.filterDuplicates(): MutableList<Accessory> {
         val accessories = map { (item, ap) ->
             Accessory(item, item.getSkyBlockId(), ap)
@@ -98,16 +92,8 @@ object AccessoryPowerCalculator {
             aboveTiers.any { aboveTier -> aboveTier.any { aboveId -> aboveId in currentIds } }
         }
 
-        val hatItems = accessories.filter { it.family?.family == HATCESSORY_FAMILY }
-        if (hatItems.size > 1) {
-            val bestHat = hatItems.maxByOrNull { it.accessoryPower }
-            hatItems.forEach { accessory ->
-                if (accessory == bestHat) return@forEach
-                toRemove.add(accessory)
-            }
-            toRemove.remove(bestHat)
-        }
-
         return accessories.filterNotTo(mutableListOf()) { it in toRemove }
     }
+
+    private fun SkyBlockProfile.accessories(): List<ItemStack> = inventory?.talismans?.flatten().orEmpty()
 }
