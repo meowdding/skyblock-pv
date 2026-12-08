@@ -2,7 +2,12 @@ package me.owdding.skyblockpv.screens.windowed.tabs.mining
 
 import com.mojang.authlib.GameProfile
 import me.owdding.lib.builder.MIDDLE
-import me.owdding.lib.displays.*
+import me.owdding.lib.displays.DisplayWidget
+import me.owdding.lib.displays.Displays
+import me.owdding.lib.displays.asButtonLeft
+import me.owdding.lib.displays.asWidget
+import me.owdding.lib.displays.toRow
+import me.owdding.lib.displays.withTooltip
 import me.owdding.lib.extensions.shorten
 import me.owdding.lib.extensions.sortedByKeys
 import me.owdding.lib.extensions.toReadableTime
@@ -11,7 +16,6 @@ import me.owdding.skyblockpv.api.RemindersAPI
 import me.owdding.skyblockpv.api.data.profile.SkyBlockProfile
 import me.owdding.skyblockpv.data.api.skills.Crystal
 import me.owdding.skyblockpv.data.api.skills.MiningCore
-import me.owdding.skyblockpv.data.api.skills.RockBracket
 import me.owdding.skyblockpv.data.api.skills.SkillTreeCurrency
 import me.owdding.skyblockpv.data.api.skills.SkillTrees
 import me.owdding.skyblockpv.data.repo.EssenceData.addMiningPerk
@@ -20,16 +24,13 @@ import me.owdding.skyblockpv.utils.ChatUtils.sendWithPrefix
 import me.owdding.skyblockpv.utils.LayoutUtils.asScrollable
 import me.owdding.skyblockpv.utils.LayoutUtils.centerHorizontally
 import me.owdding.skyblockpv.utils.Utils.asTranslated
-import me.owdding.skyblockpv.utils.Utils.text
 import me.owdding.skyblockpv.utils.Utils.unaryPlus
-import me.owdding.skyblockpv.utils.Utils.whiteText
 import me.owdding.skyblockpv.utils.components.PvLayouts
 import me.owdding.skyblockpv.utils.components.PvWidgets
 import me.owdding.skyblockpv.utils.displays.ExtraDisplays
 import me.owdding.skyblockpv.utils.displays.ExtraDisplays.asTable
 import me.owdding.skyblockpv.utils.theme.PvColors
 import me.owdding.skyblockpv.utils.theme.ThemeSupport
-import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.layouts.Layout
 import net.minecraft.client.gui.layouts.LinearLayout
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockItemsRepo
@@ -99,41 +100,16 @@ class MainMiningScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = nul
         PvLayouts.vertical(3) {
 
             val oresMined = profile.petMilestones["ores_mined"] ?: 0
-            val rockPet = RockBracket.getByOres(oresMined)
 
-            val rockPetDisplay = ExtraDisplays.text(
-                Text.join(
-                    Text.of("Rock Pet: ") { this.color = PvColors.DARK_GRAY },
-                    rockPet?.rarity?.displayText ?: Text.of("None") { this.color = PvColors.RED },
-                ),
-                shadow = false,
-            ).withTooltip(
+            val oresMindDisplay = ExtraDisplays.text(
                 Text.join(
                     Text.of("Ores Mined: ") { this.color = PvColors.WHITE },
                     Text.of(oresMined.toFormattedString()) { this.color = PvColors.AQUA },
                 ),
-                "",
-                RockBracket.entries.map {
-                    whiteText {
-                        val hasObtained = it.oresRequired <= oresMined
-                        if (!hasObtained) {
-                            withStyle(ChatFormatting.STRIKETHROUGH)
-                            withStyle(ChatFormatting.DARK_GRAY)
-                        }
-                        append(
-                            text("${it.rarity.displayName} Rock") {
-                                if (hasObtained) {
-                                    withColor((it.rarity.color))
-                                }
-                            },
-                        )
-                        append("!")
-                    }
-                },
+                shadow = false,
             )
 
             if (!profile.onStranded) {
-
                 val mining = profile.mining ?: return@vertical
                 val tree = profile.skillTrees?.selectedMining
                 fun grayText(text: String) = display(ExtraDisplays.grayText(text))
@@ -146,7 +122,7 @@ class MainMiningScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = nul
                 }
                 grayText("Total Runs: ${totalRuns.toFormattedString()}")
 
-                display(rockPetDisplay)
+                display(oresMindDisplay)
 
                 addMiningPerk(profile, "fungus_fortuna")
                 addMiningPerk(profile, "harena_fortuna")
@@ -158,7 +134,7 @@ class MainMiningScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = nul
                 addMiningPerk(profile, "return_to_sender")
 
             } else {
-                display(rockPetDisplay)
+                display(oresMindDisplay)
             }
         },
         padding = 10,

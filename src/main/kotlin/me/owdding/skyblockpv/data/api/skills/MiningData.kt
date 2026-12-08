@@ -86,18 +86,6 @@ enum class MiningGear {
     }
 }
 
-enum class RockBracket(val oresRequired: Int, val rarity: SkyBlockRarity) {
-    COMMON(2500, SkyBlockRarity.COMMON),
-    UNCOMMON(7500, SkyBlockRarity.UNCOMMON),
-    RARE(20000, SkyBlockRarity.RARE),
-    EPIC(100000, SkyBlockRarity.EPIC),
-    LEGENDARY(250000, SkyBlockRarity.LEGENDARY);
-
-    companion object {
-        fun getByOres(kills: Int): RockBracket? = entries.lastOrNull { it.oresRequired <= kills }
-    }
-}
-
 enum class PowderType(val formatting: ChatFormatting) {
     MITHRIL(ChatFormatting.DARK_GREEN),
     GEMSTONE(ChatFormatting.LIGHT_PURPLE),

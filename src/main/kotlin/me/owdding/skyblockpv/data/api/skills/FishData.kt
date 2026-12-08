@@ -166,20 +166,6 @@ enum class FishingGear {
     }
 }
 
-enum class DolphinBracket(val killsRequired: Int, val rarity: SkyBlockRarity) {
-    COMMON(250, SkyBlockRarity.COMMON),
-    UNCOMMON(1000, SkyBlockRarity.UNCOMMON),
-    RARE(2500, SkyBlockRarity.RARE),
-    EPIC(5000, SkyBlockRarity.EPIC),
-    LEGENDARY(10000, SkyBlockRarity.LEGENDARY);
-
-    companion object {
-        fun getByKills(kills: Int): DolphinBracket? {
-            return DolphinBracket.entries.reversed().firstOrNull { it.killsRequired <= kills }
-        }
-    }
-}
-
 enum class TrophyFrogType(
     val displayName: Component,
     val obtaining: Component,

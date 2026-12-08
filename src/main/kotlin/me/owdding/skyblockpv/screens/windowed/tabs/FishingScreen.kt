@@ -20,7 +20,6 @@ import me.owdding.skyblockpv.SkyBlockPv
 import me.owdding.skyblockpv.api.data.profile.SkyBlockProfile
 import me.owdding.skyblockpv.api.predicates.ItemPredicateHelper
 import me.owdding.skyblockpv.api.predicates.ItemPredicates
-import me.owdding.skyblockpv.data.api.skills.DolphinBracket
 import me.owdding.skyblockpv.data.api.skills.FishingGear
 import me.owdding.skyblockpv.data.api.skills.TrophyFish
 import me.owdding.skyblockpv.data.api.skills.TrophyFishType
@@ -52,7 +51,6 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.toFormattedString
 import tech.thatgravyboat.skyblockapi.utils.text.CommonText
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
-import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.strikethrough
 import java.math.RoundingMode
 import java.text.DecimalFormat
 
@@ -270,39 +268,14 @@ class FishingScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) 
             }
 
             val seaCreatureKills = profile.petMilestones["sea_creatures_killed"] ?: 0
-            val dolphin = DolphinBracket.getByKills(seaCreatureKills)
 
             display(
                 ExtraDisplays.text(
                     Text.join(
-                        Text.of("Dolphin Pet: ") { this.color = PvColors.DARK_GRAY },
-                        dolphin?.rarity?.displayText ?: Text.of("None") { this.color = PvColors.RED },
-                    ),
-                    shadow = false,
-                ).withTooltip(
-                    Text.join(
                         Text.of("Sea Creatures Killed: ") { this.color = PvColors.WHITE },
                         Text.of(seaCreatureKills.toFormattedString()) { this.color = PvColors.AQUA },
                     ),
-                    "",
-                    DolphinBracket.entries.map {
-                        whiteText {
-                            val hasObtained = it.killsRequired <= seaCreatureKills
-                            if (!hasObtained) {
-                                this.strikethrough = true
-                                this.color = PvColors.DARK_GRAY
-                            }
-                            append(
-                                Text.of("${it.rarity.displayName} Dolphin") {
-                                    this.color = PvColors.DARK_GRAY
-                                    if (hasObtained) {
-                                        withColor((it.rarity.color))
-                                    }
-                                },
-                            )
-                            append("!")
-                        }
-                    },
+                    shadow = false,
                 ),
             )
         },
