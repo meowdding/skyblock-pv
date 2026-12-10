@@ -26,30 +26,30 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 
 class FactionCfScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : BaseCfScreen(gameProfile, profile) {
     override fun getLayout(bg: DisplayWidget): Layout = PvLayouts.frame {
-        val cf = profile.chocolateFactoryData ?: return@frame
+        (val rabbits, val faction, val factionLevel) = profile.chocolateFactoryData ?: return@frame
 
-        val factions = CfFaction.entries.map { faction ->
+        val factions = CfFaction.entries.map { factionEntry ->
             PvWidgets.label(
                 Text.of {
-                    append(faction.name.toTitleCase())
-                    if (faction == cf.faction) {
+                    append(factionEntry.name.toTitleCase())
+                    if (faction == factionEntry) {
                         append(" (")
-                        append(cf.factionLevel)
+                        append(factionLevel)
                         append(")")
                     }
-                    if (faction == cf.faction) {
+                    if (faction == factionEntry) {
                         this.color = PvColors.DARK_GREEN
                     }
                 },
                 PvLayouts.vertical(alignment = 0.5f) {
-                    val factionData = CfCodecs.data.factions.select(faction)
+                    val factionData = CfCodecs.data.factions.select(factionEntry)
 
-                    factionData.entries.reversed().forEach { (rarity, strings) ->
+                    factionData.entries.reversed().forEach { [rarity, strings] ->
                         display(
                             ExtraDisplays.inventoryBackground(
                                 strings.size, 1,
                                 strings.map {
-                                    val amount = cf.rabbits[it]
+                                    val amount = rabbits[it]
                                     val item = if (amount != null) SkyBlockItemsRepo.getItemStackOrDefault("FACTION_RABBIT_${it}")
                                     else Items.DYE.gray().defaultInstance
                                     Displays.item(item).withPadding(2).withTooltip {
@@ -83,7 +83,7 @@ class FactionCfScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null
         when {
             factionHeight * 2 + 10 <= bg.height -> {
                 horizontal {
-                    factions.chunked(2) {
+                    val _ = factions.chunked(2) {
                         vertical(10) {
                             for (layout in it) {
                                 widget(layout)
@@ -103,7 +103,7 @@ class FactionCfScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null
 
             factionWidth * factions.size / 2 + 10 * (factions.size / 2 - 1) <= bg.width -> {
                 PvLayouts.horizontal {
-                    factions.chunked(2) {
+                    val _ = factions.chunked(2) {
                         vertical(10) {
                             for (layout in it) {
                                 widget(layout)

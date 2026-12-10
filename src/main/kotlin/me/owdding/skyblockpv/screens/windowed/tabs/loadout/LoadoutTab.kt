@@ -88,7 +88,7 @@ class LoadoutTab(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : B
             val widget = LayoutFactory.vertical {
                 loadouts.chunked(3).rightPad(9, emptyList()).forEachIndexed { row, it ->
                     LayoutFactory.horizontal {
-                        it.rightPad(3, null).mapIndexed { column, entry ->
+                        it.rightPad(3, null).forEachIndexed { column, entry ->
                             val index = column + row * 3
                             Displays.item(entry.getIcon(inventory)).withTooltip {
                                 this.add(entry.getName(index))

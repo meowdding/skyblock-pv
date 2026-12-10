@@ -132,7 +132,7 @@ class ComposterScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null
         "Upgrades",
         PvLayouts.frame {
             val upgrades = buildList {
-                StaticGardenData.composterData.map { (upgrade, data) ->
+                StaticGardenData.composterData.forEach { [upgrade, data] ->
                     add(Displays.padding(2, getComposterUpgrade(upgrade, data)))
                 }
                 add(Displays.padding(2, getComposterUpgrade(ComposterUpgrade.COMPOST_SPEED_ATTRIBUTE, null)))
