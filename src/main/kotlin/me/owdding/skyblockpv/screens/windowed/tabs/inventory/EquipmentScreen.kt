@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items
 
 class EquipmentScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : BasePagedInventoryScreen<List<List<ItemStack>>>(gameProfile, profile) {
     private val inventory get() = profile.inventory
-    private val activeArmor get() = inventory?.equipmentItems.orEmpty(4).asReversed()
+    private val activeEquipment get() = inventory?.equipmentItems.orEmpty(4)
 
     private val loadouts get() = inventory?.loadouts
     private val selected get() = loadouts?.equippedEquipmentSet?.takeUnless { it == -1 }?.minus(1) ?: -1
@@ -55,7 +55,7 @@ class EquipmentScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null
         if (selected != -1 && selected / 9 == index) {
             inventory.chunked(9).flatMapIndexed { rowIndex, row ->
                 val mutableRow = row.toMutableList()
-                mutableRow[selected % 9] = activeArmor.getOrElse(rowIndex) { ItemStack.EMPTY }
+                mutableRow[selected % 9] = activeEquipment.getOrElse(rowIndex) { ItemStack.EMPTY }
                 mutableRow
             }
         } else {
