@@ -24,8 +24,8 @@ class SacksScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : 
     override fun getRawInventory() = profile.inventory?.sacks
 
     private val Map<String, Long>.sackDisplays: Map<ItemStack, Display>
-        get() = SacksRepoData.data.mapNotNull { sack ->
-            val sackItems = sack.items.associateWith { this[it] ?: 0 }
+        get() = SacksRepoData.data.mapNotNull { (val sackIcon = sack, val items) ->
+            val sackItems = items.associateWith { this[it] ?: 0 }
             if (sackItems.entries.sumOf { it.value } == 0L) return@mapNotNull null
 
             val display = sackItems.map {
@@ -33,13 +33,11 @@ class SacksScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : 
                     withTooltip {
                         add(hoverName)
                         val lore = getLore()
-                        val amount = lore.takeWhile { line -> !line.stripped.isBlank() }.apply { forEach(::add) }.size
+                        val amount = lore.takeWhile { line -> line.stripped.isNotBlank() }.onEach(::add).size
                         space()
                         add("Amount: ") {
                             color = TextColor.GRAY
-                            append(it.value.toFormattedString()) {
-                                color = TextColor.GREEN
-                            }
+                            append(it.value.toFormattedString(), TextColor.GREEN)
                         }
                         lore.drop(amount).forEach(::add)
                     }
@@ -52,7 +50,7 @@ class SacksScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : 
                 )
             }
 
-            SkyBlockItemsRepo.getItemStackOrDefault(sack.sack) to display
+            SkyBlockItemsRepo.getItemStackOrDefault(sackIcon) to display
         }.toMap()
 
     override fun Map<String, Long>.getInventories(): List<Display> = sackDisplays.values.toList()
@@ -60,4 +58,5 @@ class SacksScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : 
     override fun Map<String, Long>.getIcons(): List<ItemStack> = sackDisplays.keys.toList()
 
     override val itemStackSize = false
+    override val iconTooltip: Boolean = true
 }
