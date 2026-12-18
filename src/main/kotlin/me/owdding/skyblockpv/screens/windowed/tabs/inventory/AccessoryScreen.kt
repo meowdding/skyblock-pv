@@ -116,7 +116,7 @@ class AccessoryScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null
 
         val item = accessory?.item
             ?: family?.tiers?.last()?.let {
-                it.items.toList()[(System.currentTimeMillis().toInt() / 3500) % it.items.size].toItem()
+                it.items.toList()[((System.currentTimeMillis() / 3500) % it.items.size).toInt()].toItem()
             } ?: Utils.failedTestBlockStack() // Shouldn't happen?
 
         return Displays.supplied {
