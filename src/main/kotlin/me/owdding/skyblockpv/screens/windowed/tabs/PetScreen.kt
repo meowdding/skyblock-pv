@@ -51,7 +51,7 @@ class PetScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : Ba
     }
 
     private fun createPetRow(pets: List<Pet>, width: Int): Layout {
-        val amountPerRow = width / 28
+        val amountPerRow = (width / 28).coerceAtLeast(1)
 
         val petLayouts = pets.map { createPetLayout(it) }
         val petContainer = petLayouts.chunked(amountPerRow)
