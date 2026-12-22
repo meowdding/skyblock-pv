@@ -146,7 +146,7 @@ class ThemeWidget(
 
     private class DropdownItem(private val option: String, private val translationKey: String, private val setter: Consumer<String>) : BaseWidget(WIDTH, 12),
         ListWidget.Item {
-        override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX: Int, mouseY: Int, partialTick: Float*/) {
+        override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
             graphics.drawSprite(
                 ModSprites.ofButton(this.isHovered()),
                 x + 1,

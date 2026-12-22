@@ -65,7 +65,7 @@ class CarouselWidget(
         return false
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX: Int, mouseY: Int, partialTick: Float*/) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         graphics.requestCursor(CursorType.DEFAULT)
 
         val curr = displays.getOrNull(index) ?: return

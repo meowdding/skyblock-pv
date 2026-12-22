@@ -543,12 +543,12 @@ abstract class BaseWindowedPvScreen(name: String, gameProfile: GameProfile, prof
         return button
     }
 
-    override fun extractBackground(guiGraphics: GuiGraphicsExtractor/*, mouseX: Int, mouseY: Int, partialTick: Float*/) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         if (ThemeSupport.currentTheme.backgroundBlur) {
-            guiGraphics.applyBackgroundBlur()
-            this.extractTransparentBackground(guiGraphics)
+            graphics.applyBackgroundBlur()
+            this.extractTransparentBackground(graphics)
         } else {
-            this.extractTransparentBackground(guiGraphics)
+            this.extractTransparentBackground(graphics)
         }
     }
 

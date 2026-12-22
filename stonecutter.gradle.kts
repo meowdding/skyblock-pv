@@ -132,6 +132,7 @@ stonecutter parameters {
                 "override fun extractRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/)"
             )
             replace("super.extractRenderState(graphics, mouseX, mouseY, partialTick)", "super.extractRenderState(graphics/*, mouseX, mouseY, partialTick*/)")
+            replace("it.extractRenderState(graphics, mouseX, mouseY, partialTick)", "it.extractRenderState(graphics/*, mouseX, mouseY, partialTick*/)")
             replace(
                 "override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int)",
                 "override fun extract(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/)"
@@ -151,7 +152,7 @@ stonecutter parameters {
             )
             replace(
                 "super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick)",
-                "super.extractWidgetRenderState(graphics/*, mouseX, mouseY, partialTicks*/)"
+                "super.extractWidgetRenderState(graphics/*, mouseX, mouseY, partialTick*/)"
             )
 
             replace("/*graphics.*/mouseX", "graphics.mouseX()")

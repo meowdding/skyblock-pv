@@ -360,7 +360,7 @@ private class SubcategoryTabs(
         return tabs
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX: Int, mouseY: Int, partialTick: Float*/) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         placeTabs().forEach { it.extractRenderState(graphics/*, mouseX, mouseY, partialTick*/) }
     }
 
