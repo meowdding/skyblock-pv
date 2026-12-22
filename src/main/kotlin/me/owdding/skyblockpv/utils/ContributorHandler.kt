@@ -1,5 +1,6 @@
 package me.owdding.skyblockpv.utils
 
+import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.ktcodecs.FieldName
 import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktcodecs.IncludedCodec
@@ -9,7 +10,6 @@ import me.owdding.lib.config.MeowddingLibConfig
 import me.owdding.lib.cosmetics.CosmeticManager
 import me.owdding.lib.events.CosmeticLoadEvent
 import me.owdding.lib.extensions.associateNotNull
-import me.owdding.lib.rendering.text.builtin.GradientTextShader
 import me.owdding.skyblockpv.generated.SkyBlockPvCodecs
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.TextColor
@@ -52,7 +52,7 @@ data class ContributorData(
     @FieldName("pv:shaking") val shaking: Boolean = false,
     @FieldName("pv:title_colors") val tileColors: List<TextColor>?,
 ) {
-    val titleShader = tileColors?.let { GradientTextShader(*it.toTypedArray()) }
+    val titleShader = tileColors?.let { GradientShader(it.map { it.value }) }
 
     companion object {
         val EMPTY = ContributorData(null, null, null, null, tileColors = null)

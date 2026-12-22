@@ -1,10 +1,10 @@
 package me.owdding.skyblockpv.widgets
 
+import me.owdding.chroma.gradient.textShader
 import me.owdding.lib.displays.Display
 import me.owdding.lib.displays.Displays
 import me.owdding.lib.displays.centerIn
 import me.owdding.lib.displays.withTooltip
-import me.owdding.lib.rendering.text.textShader
 import me.owdding.skyblockpv.api.pronouns.PronounDbDecorations
 import me.owdding.skyblockpv.api.pronouns.PronounsDbAPI
 import me.owdding.skyblockpv.config.Config

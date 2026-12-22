@@ -88,7 +88,7 @@ tasks.withType<KotlinCompile>().configureEach {
             "kotlin.time.ExperimentalTime"
         )
         freeCompilerArgs.addAll(
-            "-Xnullability-annotations=@org.jspecify.annotations:warn",
+            "-Xnullability-annotations=@org.jspecify.annotations:ignore",
             "-Xcontext-sensitive-resolution",
         )
     }

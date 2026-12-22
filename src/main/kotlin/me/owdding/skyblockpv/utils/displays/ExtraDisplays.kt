@@ -1,9 +1,9 @@
 package me.owdding.skyblockpv.utils.displays
 
 import earth.terrarium.olympus.client.utils.Orientation
+import me.owdding.chroma.gradient.TextShader
 import me.owdding.lib.displays.Display
 import me.owdding.lib.displays.Displays
-import me.owdding.lib.rendering.text.TextShader
 import me.owdding.skyblockpv.SkyBlockPv
 import me.owdding.skyblockpv.utils.drawRoundedRec
 import me.owdding.skyblockpv.utils.render.RenderUtils.withTextShader

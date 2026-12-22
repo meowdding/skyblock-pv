@@ -6,7 +6,7 @@ import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import me.owdding.skyblockpv.config.Config
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import tech.thatgravyboat.skyblockapi.api.profile.friends.FriendsAPI
 import tech.thatgravyboat.skyblockapi.api.profile.party.PartyAPI
 import tech.thatgravyboat.skyblockapi.helpers.McClient
@@ -24,13 +24,13 @@ object SkyBlockPlayerSuggestionProvider : SuggestionProvider<FabricClientCommand
     private fun collectAllNames(vararg sources: SuggestionTypes = SuggestionTypes.entries.toTypedArray()) =
         sources.flatMap { it.supplier() }.sortedBy { it.lowercase() }.distinct()
 
-    private fun canSuggest(name: String, input: String): Boolean = SharedSuggestionProvider.matchesSubStr(input, name.lowercase())
+    private fun canSuggest(name: String, input: String): Boolean = SuggestionContext.matchesSubStr(input, name.lowercase())
 
     // TODO: When GuildAPI 🥺🥺
     enum class SuggestionTypes(val supplier: () -> List<String>) {
         PARTY({ PartyAPI.members.mapNotNull { it.name } }),
         FRIENDS({ FriendsAPI.friends.map { it.name } }),
-        LOBBY({ McClient.players.map { it.profile.name!! } }),
+        LOBBY({ McClient.players.map { it.profile.name } }),
         ;
     }
 }

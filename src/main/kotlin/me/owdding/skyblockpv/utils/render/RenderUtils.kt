@@ -1,8 +1,8 @@
 package me.owdding.skyblockpv.utils.render
 
 import earth.terrarium.olympus.client.utils.Orientation
-import me.owdding.lib.rendering.text.TextShader
-import me.owdding.lib.rendering.text.TextShaders
+import me.owdding.chroma.gradient.TextShader
+import me.owdding.chroma.gradient.TextShaders
 import me.owdding.skyblockpv.utils.render.inventory.InventoryTextureRender
 import net.minecraft.client.gui.GuiGraphicsExtractor
 

@@ -1,10 +1,10 @@
 package me.owdding.skyblockpv.api.pronouns
 
 import com.mojang.serialization.Codec
+import me.owdding.chroma.gradient.TextShader
+import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.ktcodecs.IncludedCodec
 import me.owdding.ktmodules.Module
-import me.owdding.lib.rendering.text.TextShader
-import me.owdding.lib.rendering.text.builtin.GradientTextShader
 import me.owdding.skyblockpv.SkyBlockPv
 import net.minecraft.network.chat.TextColor
 
@@ -20,7 +20,7 @@ data class DecorationDefinition(
     val colors: List<TextColor>,
 ) {
 
-    val shader by lazy { GradientTextShader(*colors.toTypedArray()) }
+    val shader by lazy { GradientShader(colors.map { it.value }) }
 
     companion object {
         @IncludedCodec

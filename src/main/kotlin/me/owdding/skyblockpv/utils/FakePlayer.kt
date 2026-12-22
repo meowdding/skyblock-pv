@@ -1,7 +1,7 @@
 package me.owdding.skyblockpv.utils
 
 import com.mojang.authlib.GameProfile
-import me.owdding.lib.rendering.text.TextShader
+import me.owdding.chroma.gradient.TextShader
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
