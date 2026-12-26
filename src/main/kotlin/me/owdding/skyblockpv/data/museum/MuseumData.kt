@@ -2,6 +2,7 @@ package me.owdding.skyblockpv.data.museum
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
+import me.owdding.skyblockpv.SkyBlockPv
 import me.owdding.skyblockpv.api.data.profile.SkyBlockProfile
 import me.owdding.skyblockpv.utils.Utils.toDashlessString
 import me.owdding.skyblockpv.utils.getNbt
@@ -10,13 +11,14 @@ import me.owdding.skyblockpv.utils.json.getPathAs
 import me.owdding.skyblockpv.utils.legacyStack
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
-import tech.thatgravyboat.skyblockapi.api.events.remote.MuseumEntry
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvMuseumOpenedEvent
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.utils.json.getPath
+import tech.thatgravyboat.skyblockapi.api.events.remote.MuseumEntry as OldMuseumEntry
 
 data class MuseumData(
-    val items: List<MuseumEntry>,
+    val items: List<ProfileViewerEvent.MuseumEntry>,
     val special: List<Lazy<ItemStack>>,
     val borrowingItemIds: Set<String> = emptySet(),
 ) {
@@ -37,7 +39,10 @@ data class MuseumData(
 
             val special = encodedSpecial.filterIsInstance<JsonObject>().mapNotNull { it.decode() }.flatten()
             if (profile.isOwnProfile) McClient.runNextTick {
-                SkyBlockPvMuseumOpenedEvent(items.complete(false)).post(SkyBlockAPI.eventBus)
+                //? if < 27.1 {
+                @Suppress("DEPRECATION")
+                SkyBlockPvMuseumOpenedEvent(items.complete(false).map { OldMuseumEntry(it.id, it.stacks) }).post(SkyBlockAPI.eventBus)//?}
+                ProfileViewerEvent.MuseumOpened(items.complete(false), SkyBlockPv.MOD_ID, ProfileViewerEvent.Reason.OPEN).post(SkyBlockAPI.eventBus)
             }
 
             val borrowingItemIds = items.filter { it.borrowing }.map { it.id }.toSet()
@@ -46,7 +51,7 @@ data class MuseumData(
 
         private fun List<TempMuseumEntry>.complete(includeBorrowing: Boolean = true) =
             this.map { entry -> entry.id to (entry.items.takeUnless { entry.borrowing && !includeBorrowing } ?: emptyList()) }
-                .map { (id, items) -> MuseumEntry(id, items) }
+                .map { [id, items] -> ProfileViewerEvent.MuseumEntry(id, items) }
     }
 
     fun isParentDonated(entry: MuseumRepoEntry, checkedIds: MutableSet<String> = mutableSetOf()): String? {

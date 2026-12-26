@@ -10,7 +10,6 @@ import kotlinx.coroutines.runBlocking
 import me.owdding.chroma.gradient.TextShader
 import me.owdding.lib.builder.LayoutFactory
 import me.owdding.lib.displays.Alignment
-import me.owdding.lib.displays.Display
 import me.owdding.lib.displays.toColumn
 import me.owdding.lib.extensions.ListMerger
 import me.owdding.skyblockpv.SkyBlockPv
@@ -200,8 +199,6 @@ object Utils {
     }
 
     fun runAsync(task: () -> Unit): CompletableFuture<Void> = CompletableFuture.runAsync { task() }
-
-    fun Display.withTextShader(shader: TextShader?) = ExtraDisplays.textShader(shader, this)
 
     fun Component.multiLineDisplay(alignment: Alignment = Alignment.START, shadow: Boolean = false) =
         this.splitLines().map { ExtraDisplays.component(it, shadow = shadow) }.toColumn(alignment = alignment)

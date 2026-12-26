@@ -52,7 +52,7 @@ data class ContributorData(
     @FieldName("pv:shaking") val shaking: Boolean = false,
     @FieldName("pv:title_colors") val tileColors: List<TextColor>?,
 ) {
-    val titleShader = tileColors?.let { GradientShader(it.map { it.value }) }
+    val titleShader = tileColors?.let { colors -> GradientShader(colors.map { it.value }) }
 
     companion object {
         val EMPTY = ContributorData(null, null, null, null, tileColors = null)
