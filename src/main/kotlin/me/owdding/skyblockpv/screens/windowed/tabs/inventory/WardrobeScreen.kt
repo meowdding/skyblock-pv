@@ -22,7 +22,7 @@ class WardrobeScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null)
         val pages = mutableListOf<List<ItemStack>>()
 
         val maxSetId = armorSets.keys.maxOrNull() ?: 0
-        val totalPages = (maxSetId / 9) + 1
+        val totalPages = ((maxSetId - 1).coerceAtLeast(0) / 9) + 1
 
         for (page in 0 until totalPages) {
             val pageItems = mutableListOf<ItemStack>()
