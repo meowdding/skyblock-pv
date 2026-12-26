@@ -5,10 +5,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import kotlin.Unit;
+import me.owdding.chroma.gradient.TextShaders;
 import me.owdding.skyblockpv.utils.FakePlayer;
 import me.owdding.skyblockpv.utils.PlayerRenderStateAccessor;
 import me.owdding.skyblockpv.utils.render.CatOnShoulderLayer;
-import me.owdding.skyblockpv.utils.render.RenderUtils;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -55,7 +55,7 @@ public abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractC
     public void scoreShader(
         AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, Operation<Void> original
     ) {
-        RenderUtils.INSTANCE.pushPopTextShader(((PlayerRenderStateAccessor) state).getSkyblockpv$scoreShader(), () -> {
+        TextShaders.INSTANCE.pushPop(((PlayerRenderStateAccessor) state).getSkyblockpv$scoreShader(), () -> {
             original.call(state, poseStack, submitNodeCollector, camera);
             return Unit.INSTANCE;
         });

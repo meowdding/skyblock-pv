@@ -53,6 +53,7 @@ import me.owdding.skyblockpv.utils.json.getPathAs
 import net.minecraft.network.chat.Component
 import net.minecraft.util.Util
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.profile.profile.ProfileType
 import tech.thatgravyboat.skyblockapi.helpers.McClient
@@ -252,7 +253,10 @@ data class BackingSkyBlockProfile(
                 if (profileId.ensureSelectedProfile()) {
                     McClient.runOrNextTick {
                         SkyBlockPv.runCatching("Publishing profile data to SkyBlockAPI") {
-                            SkyBlockPvOpenedEvent(json).post(SkyBlockAPI.eventBus)
+                            //? if < 27.1 {
+                            @Suppress("DEPRECATION")
+                            SkyBlockPvOpenedEvent(json).post(SkyBlockAPI.eventBus)//?}
+                            ProfileViewerEvent.Opened(json, SkyBlockPv.MOD_ID, ProfileViewerEvent.Reason.OPEN).post(SkyBlockAPI.eventBus)
                         }
                     }
                 }

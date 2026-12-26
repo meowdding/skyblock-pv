@@ -1,6 +1,6 @@
 package me.owdding.skyblockpv.mixin;
 
-import me.owdding.lib.rendering.text.TextShader;
+import me.owdding.chroma.gradient.TextShader;
 import me.owdding.skyblockpv.utils.PlayerRenderStateAccessor;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import org.jetbrains.annotations.Nullable;
