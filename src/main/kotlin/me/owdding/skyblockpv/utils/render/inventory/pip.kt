@@ -3,7 +3,7 @@ package me.owdding.skyblockpv.utils.render.inventory
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import earth.terrarium.olympus.client.pipelines.pips.OlympusPictureInPictureRenderState
 import earth.terrarium.olympus.client.pipelines.renderer.PipelineSubmit
 import earth.terrarium.olympus.client.pipelines.uniforms.RenderPipelineUniforms
@@ -14,7 +14,6 @@ import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer
 import net.minecraft.client.renderer.DynamicGpuDataStorage
 import net.minecraft.client.renderer.SubmitNodeCollector
-import net.minecraft.client.renderer.texture.AbstractTexture
 import org.joml.Matrix3x2f
 import org.joml.Vector2i
 import tech.thatgravyboat.skyblockapi.helpers.McClient
@@ -88,7 +87,7 @@ private fun <Uniform : RenderPipelineUniforms> submit(
     height: Float,
     uniformStorage: Supplier<DynamicGpuDataStorage<Uniform>>,
     uniform: Uniform,
-    texture: AbstractTexture,
+    texture: TextureSetup,
     color: Int,
     submitNodeCollector: SubmitNodeCollector,
 ) {
@@ -109,12 +108,12 @@ private fun <Uniform : RenderPipelineUniforms> submit(
             bufferBuilder.addVertex(width, height, 0f).setUv(1f, 1f).setColor(color)
             bufferBuilder.addVertex(width, 0f, 0f).setUv(1f, 0f).setColor(color)
 
-            //? 26.3
+            //? if >= 26.3
         }
         //? < 26.3
         //PipelineSubmit.builder(pipeline, bufferBuilder.buildOrThrow())
         .uniform(uniformStorage, uniform)
-        .textures(TextureSetup.singleTexture(texture.textureView, texture.sampler)).color(color)
+        .textures(texture).color(color)
         //~ if >= 26.3 'draw(' -> 'submit(submitNodeCollector'
         .submit(submitNodeCollector)
 
@@ -147,7 +146,8 @@ class MonoInventoryPipRenderer : PictureInPictureRenderer<MonoInventoryPipState>
             scaledHeight,
             MonoInventoryUniform.STORAGE,
             MonoInventoryUniform(state.size, if (state.vertical) 1 else 0),
-            texture,
+            //~ if >= 26.4 'textureView' -> 'textureView()', 'sampler' -> 'sampler()'
+            TextureSetup.singleTexture(texture.textureView(), texture.sampler()),
             state.color,
             submitNodeCollector,
         )
@@ -184,7 +184,8 @@ class PolyInventoryPipRenderer : PictureInPictureRenderer<PolyInventoryPipState>
             scaledHeight,
             PolyInventoryUniform.STORAGE,
             PolyInventoryUniform(state.size),
-            texture,
+            //~ if >= 26.4 'textureView' -> 'textureView()', 'sampler' -> 'sampler()'
+            TextureSetup.singleTexture(texture.textureView(), texture.sampler()),
             state.color,
             submitNodeCollector,
         )

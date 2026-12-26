@@ -157,7 +157,7 @@ abstract class BaseWindowedPvScreen(name: String, gameProfile: GameProfile, prof
         val titleWidth = McFont.width(this.tabTitle)
 
         if (this.uiWidth > (maxInwardsThing * 2) + titleWidth + 20) {
-            addRenderableOnly(
+            renderables.add(
                 PvWidgets.text(this.tabTitle).withCenterAlignment().withSize(this.uiWidth, 20).withPosition(bg.x, bg.bottom + 2),
             )
         }
@@ -543,12 +543,12 @@ abstract class BaseWindowedPvScreen(name: String, gameProfile: GameProfile, prof
         return button
     }
 
-    override fun extractBackground(guiGraphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         if (ThemeSupport.currentTheme.backgroundBlur) {
-            guiGraphics.applyBackgroundBlur()
-            this.extractTransparentBackground(guiGraphics)
+            graphics.applyBackgroundBlur()
+            this.extractTransparentBackground(graphics)
         } else {
-            this.extractTransparentBackground(guiGraphics)
+            this.extractTransparentBackground(graphics)
         }
     }
 

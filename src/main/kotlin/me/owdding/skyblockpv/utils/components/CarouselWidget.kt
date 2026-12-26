@@ -65,7 +65,7 @@ class CarouselWidget(
         return false
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         graphics.requestCursor(CursorType.DEFAULT)
 
         val curr = displays.getOrNull(index) ?: return
@@ -87,7 +87,7 @@ class CarouselWidget(
             graphics.renderCarouselOverlay {
                 graphics.fill(x, lastY, left, lastBottom, 0x7F000000)
 
-                if (mouseX in x..left && mouseY in y..lastBottom) {
+                if (graphics.mouseX() in x..left && graphics.mouseY() in y..lastBottom) {
                     graphics.pushPop {
                         graphics.translate(x + (left - x) / 2f, lastY + lastDiff / 2f - 7.5f)
                         graphics.scale(2f, 2f)
@@ -110,7 +110,7 @@ class CarouselWidget(
             graphics.renderCarouselOverlay {
                 graphics.fill(right, nextY, x + width, nextBottom, 0x7F000000)
 
-                if (mouseX in right..(x + width) && mouseY in y..nextBottom) {
+                if (graphics.mouseX() in right..(x + width) && graphics.mouseY() in y..nextBottom) {
                     graphics.pushPop {
                         graphics.translate(right + (x + width - right) / 2f, nextY + nextDiff / 2f - 7.5f)
                         graphics.scale(2f, 2f)

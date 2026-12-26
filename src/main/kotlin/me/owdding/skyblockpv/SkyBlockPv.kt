@@ -217,7 +217,7 @@ object SkyBlockPv : MeowddingMod("skyblockpv") {
     override fun <T : Any> getCodec(type: KType): Codec<T> = SkyBlockPvCodecs.getCodec(type).unsafeCast()
 
     //? if < 26.4
-    @Deprecated("Use getCodec(KType) instead. This will be removed on 26.4") override fun <T : Any> getCodec(clazz: Class<T>): Codec<T> = SkyBlockPvCodecs.getCodec(clazz).unsafeCast()
+    //@Deprecated("Use getCodec(KType) instead. This will be removed on 26.4") override fun <T : Any> getCodec(clazz: Class<T>): Codec<T> = SkyBlockPvCodecs.getCodec(clazz).unsafeCast()
 
     fun olympusId(path: String): Identifier = Identifier.fromNamespaceAndPath("olympus", path)
 }

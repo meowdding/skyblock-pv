@@ -56,7 +56,7 @@ class ThemeWidget(
     val setter: Consumer<String>,
 ) : BaseWidget(WIDTH, 16) {
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
 
         graphics.drawSprite(
             ModSprites.ofButton(this.isHovered()),
@@ -113,7 +113,7 @@ class ThemeWidget(
     }
 
     class DropdownList(x: Int, y: Int, height: Int) : ListWidget(x + 1, y, WIDTH - 2, height) {
-        override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+        override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
             graphics.drawSprite(
                 ModSprites.ACCENT,
                 x - 1,
@@ -128,7 +128,7 @@ class ThemeWidget(
                 getWidth(),
                 getHeight(),
             )
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
+            super.extractWidgetRenderState(graphics/*, mouseX, mouseY, partialTick*/)
         }
 
         companion object {
@@ -146,7 +146,7 @@ class ThemeWidget(
 
     private class DropdownItem(private val option: String, private val translationKey: String, private val setter: Consumer<String>) : BaseWidget(WIDTH, 12),
         ListWidget.Item {
-        override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+        override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
             graphics.drawSprite(
                 ModSprites.ofButton(this.isHovered()),
                 x + 1,

@@ -31,7 +31,8 @@ object LayoutUtils {
 
     fun Layout.asScrollable(width: Int, height: Int, init: ListWidget.() -> Unit = {}): Layout {
         this.arrangeElements()
-        val widget = LayoutWidget(this).also { it.visible = true }.withStretchToContentSize()
+        //~ if >= 26.4 'it.visible' -> 'it.isVisible'
+        val widget = LayoutWidget(this).also { it.isVisible = true }.withStretchToContentSize()
         val scrollable = ListWidget((widget.width + 20).coerceAtMost(width), widget.height.coerceAtMost(height - 20))
 
         scrollable.add(widget)

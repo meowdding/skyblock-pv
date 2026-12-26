@@ -104,7 +104,9 @@ abstract class BasePvScreen(val name: String, val gameProfile: GameProfile, init
         val loading = ExtraDisplays.loading().asWidget()
         FrameLayout.centerInRectangle(loading, 0, 0, this.width, this.height)
 
-        if (starttime + 8000 > System.currentTimeMillis()) return loading.visitWidgets(this::addRenderableOnly)
+        if (starttime + 8000 > System.currentTimeMillis()) return loading.visitWidgets {
+            this.renderables.add(it)
+        }
 
         val errorWidget = PvLayouts.vertical(alignment = 0.5f) {
             widget(loading)
