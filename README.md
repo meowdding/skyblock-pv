@@ -8,6 +8,11 @@
 [![Modrinth](https://img.shields.io/modrinth/dt/8yqXwFLl?style=flat&logo=modrinth)](https://modrinth.com/mod/skyblock-profile-viewer)
 
 </div>
+<div align="center">
+    <img src="https://files.mona.cat/u/dark-fox-no-ai-notice-transparent.png" width=300 alt="meow"/>
+    <p><a href="https://eniko.itch.io/cute-fox-no-ai-notice">No AI Notice by Kitsune Games Team</a></p>
+</div>
+<br/>
 
 A Profile Viewer for Hypixel SkyBlock, developed with love and passion.
 
@@ -18,6 +23,7 @@ The Profile Viewer can be opened with ``/pv`` for your own Profile, or ``/pv <us
 > [!WARNING]
 > The mod is still in development, design is subject to change.
 > Screenshots may be outdated.
+
 
 ## Features
 
