@@ -9,7 +9,7 @@
 
 </div>
 <div align="center">
-    <img src="https://files.mona.cat/u/dark-fox-no-ai-notice-transparent.png" width=300 alt="meow"/>
+    <img src="https://files.mona.cat/u/dark-fox-no-ai-notice-transparent.png" width=200/>
     <p><a href="https://eniko.itch.io/cute-fox-no-ai-notice">No AI Notice by Kitsune Games Team</a></p>
 </div>
 <br/>
