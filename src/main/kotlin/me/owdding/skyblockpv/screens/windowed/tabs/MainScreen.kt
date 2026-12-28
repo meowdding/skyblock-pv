@@ -427,10 +427,12 @@ class MainScreen(gameProfile: GameProfile, profile: SkyBlockProfile? = null) : B
                     this.color = PvColors.GRAY
                     Text.join(
                         (0 until repo.maxBossTier).map {
-                            Text.of(data.bossKillsTier[it]?.toFormattedString() ?: "0", PvColors.GRAY)
+                            Text.of(data.bossKillsTier[it]?.toFormattedString() ?: "0", PvColors.YELLOW)
                         },
-                        separator = Text.of("/", PvColors.DARK_GRAY),
+                        separator = Text.of("/", PvColors.GOLD),
                     ).let { append(it) }
+                    val total = (0 until repo.maxBossTier).sumOf { data.bossKillsTier[it] ?: 0 }
+                    append(Text.of(total.toFormattedString(), PvColors.GREEN).wrap(" (", ")"))
                 }
                 add {
                     append(+"screens.main.slayer.exp")
