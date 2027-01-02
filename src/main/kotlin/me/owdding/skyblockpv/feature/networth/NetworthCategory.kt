@@ -23,7 +23,7 @@ enum class NetworthCategory(val source: NetworthSource, formatted: String? = nul
     PETS(PetsSource),
     LOADOUT(LoadoutSource),
     EQUIPMENT(EquipmentSource),
-    TALISMAN_BAG(TalismanBagSource),
+    ACCESSORY_BAG(AccessoryBagSource),
     QUIVER_BAG(QuiverBagSource),
     PERSONAL_VAULT(PersonalVaultSource),
     MUSEUM(MuseumSource),
@@ -115,7 +115,7 @@ object EquipmentSource : ItemListNetworthSource {
     override fun getItems(profile: SkyBlockProfile): List<ItemStack>? = profile.inventory?.equipmentItems
 }
 
-object TalismanBagSource : ItemListNetworthSource {
+object AccessoryBagSource : ItemListNetworthSource {
     override fun getItems(profile: SkyBlockProfile): List<ItemStack>? = profile.inventory?.talismans?.flatten()
 }
 
